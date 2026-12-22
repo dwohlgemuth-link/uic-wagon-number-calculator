@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title data-i18n="title">UIC-Prüfziffer</title>
     <meta name="description" content="Calculate the check digit of a UIC railway wagon number and see every step of the Luhn algorithm.">
     <meta name="author" content="Damon C. Wohlgemuth-Link">
@@ -45,21 +45,6 @@
             -moz-appearance: textfield;
         }
 
-        .ios-prompt {
-            display: none;
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: white;
-            padding: 15px;
-            border-radius: 12px;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
-            z-index: 50;
-            width: 90%;
-            max-width: 400px;
-            text-align: center;
-        }
         
         .calculation-grid {
             display: grid;
@@ -76,6 +61,8 @@
         
         .grid-cell {
             display: flex;
+            flex-direction: column;
+            min-width: 0;
             align-items: center;
             justify-content: center;
             padding: 0.25rem;
@@ -101,14 +88,13 @@
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
-        /* Fester Kopfbalken: Die Seite selbst scrollt und zoomt nicht, nur der Inhalt darunter scrollt */
-        html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
-        body { display: flex; flex-direction: column; height: 100dvh; margin: 0; }
-        * { touch-action: pan-x pan-y; }
-        .app-header { flex: none; background: linear-gradient(145deg, #8a421e, #572810); }
-        .app-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     </style>
     
+    <style>:root { --theme: #8a421e; --dark: #572810; --page: #f3f4f6; }</style>
+    <link rel="stylesheet" href="app-shell.css">
+    <script src="app-shell.js"></script>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="manifest" href="manifest.webmanifest">
     <meta name="apple-mobile-web-app-title" content="UIC-Prüfziffer">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -246,15 +232,7 @@
     </main>
     </div>
 
-    <!-- PWA Install Prompt for iOS -->
-    <div id="iosPrompt" class="ios-prompt border border-gray-200">
-        <p class="text-sm text-gray-800 font-semibold mb-2" data-i18n="iosAddTitle">Zum Home-Bildschirm hinzufügen</p>
-        <ol class="text-xs text-gray-600 mb-3 space-y-1.5 text-left list-decimal pl-5">
-            <li><span data-i18n="iosStep1">In Safari auf „Teilen“ tippen</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 inline-block align-text-bottom text-rail-blue" aria-hidden="true"><path d="M8 10H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/></svg> <span class="text-gray-400" data-i18n="iosStep1Hint">(neuere iOS-Versionen: zuerst auf •••)</span></li>
-            <li data-i18n="iosStep2">„Zum Home-Bildschirm“ wählen</li>
-        </ol>
-        <button onclick="document.getElementById('iosPrompt').style.display='none'" class="text-rail-blue text-xs font-bold uppercase w-full py-2 bg-gray-100 rounded" data-i18n="iosClose">Schließen</button>
-    </div>
+    <div class="app-footer"></div>
 
     <!-- Info Modal -->
     <div id="infoModal" class="hidden fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4">
@@ -274,10 +252,10 @@
                 <li data-i18n="modalLi3">Alles addieren.</li>
                 <li data-i18n="modalLi4">Differenz zum nächsten 10er-Vielfachen ist die Prüfziffer.</li>
             </ul>
+            <div data-install-block>
             <p class="text-sm text-gray-600 font-semibold mb-2" data-i18n="modalAppTitle">Als App installieren:</p>
-            <p class="text-xs text-gray-500 mb-6" data-i18n="modalAppDesc">
-                Diese Seite ist als Progressive Web App (PWA) konzipiert. Über die Browser-Optionen kann sie als eigenständige App auf dem Gerät installiert werden. Sie funktioniert dann auch offline.
-            </p>
+            <ol class="install-steps mb-6" data-install-steps></ol>
+            </div>
             <button onclick="document.getElementById('infoModal').classList.add('hidden')" class="w-full bg-rail-blue text-white rounded-xl py-3 font-semibold hover:bg-orange-900 transition-colors" data-i18n="btnUnderstood">Verstanden</button>
         </div>
     </div>
@@ -296,8 +274,8 @@
                 modalAbout: "Über diese App", modalDesc: "Diese Web-App berechnet die 12. Stelle (Selbstkontrollziffer) einer UIC-Wagennummer nach dem Luhn-Algorithmus.",
                 modalLi1: "Stellen 1-11 abwechselnd mit 2 und 1 multiplizieren.", modalLi2: "Bei zweistelligen Produkten Quersumme bilden.",
                 modalLi3: "Alles addieren.", modalLi4: "Differenz zum nächsten 10er-Vielfachen ist die Prüfziffer.",
-                modalAppTitle: "Als App installieren:", modalAppDesc: "iPhone und iPad: in Safari „Teilen“, dann „Zum Home-Bildschirm“. Android: im Browsermenü „Zum Startbildschirm hinzufügen“. Die App funktioniert auch offline.",
-                btnUnderstood: "Verstanden", iosAddTitle: "Zum Home-Bildschirm hinzufügen", iosStep1: "In Safari auf „Teilen“ tippen", iosStep1Hint: "(neuere iOS-Versionen: zuerst auf •••)", iosStep2: "„Zum Home-Bildschirm“ wählen", iosClose: "Schließen"
+                modalAppTitle: "Als App installieren:",
+                btnUnderstood: "Verstanden",
             },
             en: {
                 title: "UIC Check Digit", headerTitle: "UIC Check Digit",
@@ -310,8 +288,8 @@
                 modalAbout: "About this app", modalDesc: "This web app calculates the 12th digit (check digit) of a UIC wagon number using the Luhn algorithm.",
                 modalLi1: "Multiply digits 1-11 alternately by 2 and 1.", modalLi2: "Calculate the sum of digits for two-digit products.",
                 modalLi3: "Add everything together.", modalLi4: "The difference to the next multiple of 10 is the check digit.",
-                modalAppTitle: "Install as App:", modalAppDesc: "iPhone and iPad: in Safari, “Share”, then “Add to Home Screen”. Android: “Add to Home screen” in the browser menu. The app also works offline.",
-                btnUnderstood: "Understood", iosAddTitle: "Add to Home Screen", iosStep1: "In Safari, tap “Share”", iosStep1Hint: "(newer iOS versions: tap ••• first)", iosStep2: "Choose “Add to Home Screen”", iosClose: "Close"
+                modalAppTitle: "Install as App:",
+                btnUnderstood: "Understood",
             }
         };
 
@@ -438,19 +416,6 @@
                 }
                 document.body.removeChild(textArea);
             }
-        }
-
-        // iOS beachtet "user-scalable=no" nicht: Zoomgesten abfangen, damit der Kopfbalken stehen bleibt
-        for (const type of ['gesturestart', 'gesturechange']) {
-            document.addEventListener(type, (event) => event.preventDefault(), { passive: false });
-        }
-
-        // Install hint for iOS
-        if ((/iphone|ipad|ipod/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) && !window.navigator.standalone) {
-            setTimeout(() => {
-                document.getElementById('iosPrompt').style.display = 'block';
-                setTimeout(() => document.getElementById('iosPrompt').style.display = 'none', 15000);
-            }, 2000);
         }
 
         window.onload = () => { if(window.innerWidth > 768) document.getElementById('uicInput').focus(); }

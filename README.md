@@ -38,7 +38,7 @@ Screenshot with invented sample data.
 2. Type the first eleven digits of the wagon number.
 3. Read the check digit and copy the complete number.
 
-**On the home screen:** iOS Safari: Share > *Add to Home Screen*. Android Chrome: menu > *Add to Home screen*.
+**On the home screen:** The app detects your device and browser and shows the matching steps, on first visit and in the info dialog.
 
 ## Offline
 

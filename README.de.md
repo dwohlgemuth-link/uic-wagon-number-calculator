@@ -38,7 +38,7 @@ Bildschirmfoto mit erfundenen Beispieldaten.
 2. Die ersten elf Ziffern der Wagennummer eingeben.
 3. Prüfziffer ablesen und die vollständige Nummer kopieren.
 
-**Auf dem Home-Bildschirm:** iOS Safari: Teilen > *Zum Home-Bildschirm*. Android Chrome: Menü > *Zum Startbildschirm hinzufügen*.
+**Auf dem Home-Bildschirm:** Die App erkennt Gerät und Browser und zeigt die passenden Schritte, beim ersten Aufruf und im Info-Fenster.
 
 ## Offline
 
