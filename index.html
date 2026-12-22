@@ -19,7 +19,7 @@
             theme: {
                 extend: {
                     colors: {
-                        'rail-blue': '#0a3d6a',
+                        'rail-blue': '#9a4a22',
                         'rail-red': '#e3000b'
                     }
                 }
@@ -105,7 +105,7 @@
         html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
         body { display: flex; flex-direction: column; height: 100dvh; margin: 0; }
         * { touch-action: pan-x pan-y; }
-        .app-header { flex: none; }
+        .app-header { flex: none; background: linear-gradient(145deg, #8a421e, #572810); }
         .app-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     </style>
     
@@ -113,7 +113,7 @@
     <meta name="apple-mobile-web-app-title" content="UIC-Prüfziffer">
     <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
     <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
-    <meta name="theme-color" content="#0a3d6a">
+    <meta name="theme-color" content="#8a421e">
     <script>
         // Apply language on load
         document.addEventListener('DOMContentLoaded', () => updateTexts());
@@ -123,7 +123,7 @@
 <body class="text-gray-800 antialiased">
 
     <!-- Header -->
-    <header class="app-header bg-rail-blue text-white shadow-md w-full z-10">
+    <header class="app-header text-white shadow-md w-full z-10">
         <div class="max-w-5xl mx-auto px-4 py-4 sm:py-5 flex items-center justify-between gap-3">
             <h1 class="min-w-0 text-lg sm:text-2xl font-bold flex items-center gap-2">
                 <img src="icons/icon.svg" alt="" class="h-8 w-8 sm:h-10 sm:w-10 flex-none">
@@ -176,7 +176,7 @@
                 <div class="text-3xl sm:text-4xl md:text-5xl font-mono font-bold text-gray-800 break-all bg-gray-100 py-4 px-2 rounded-xl border-2 border-dashed border-gray-300">
                     <span id="qrBase"></span><span class="text-gray-400 mx-1">-</span><span id="qrDigit" class="text-rail-red"></span>
                 </div>
-                <button id="copyBtn" onclick="copyToClipboard()" class="mt-4 text-rail-blue hover:text-blue-800 font-semibold text-sm sm:text-base flex items-center justify-center gap-2 mx-auto">
+                <button id="copyBtn" onclick="copyToClipboard()" class="mt-4 text-rail-blue hover:text-orange-900 font-semibold text-sm sm:text-base flex items-center justify-center gap-2 mx-auto">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
                       <path d="M8 3a1 1 0 011-1h2a1 1 0 110 2H9a1 1 0 01-1-1z" />
                       <path d="M6 3a2 2 0 00-2 2v11a2 2 0 002 2h8a2 2 0 002-2V5a2 2 0 00-2-2 3 3 0 01-3 3H9a3 3 0 01-3-3z" />
@@ -221,13 +221,13 @@
             </div>
 
             <!-- Final Result Steps -->
-            <div class="bg-blue-50 rounded-xl p-4 sm:p-6 mt-4 border border-blue-100">
+            <div class="bg-orange-50 rounded-xl p-4 sm:p-6 mt-4 border border-orange-100">
                 <ul class="space-y-3 text-sm sm:text-base text-gray-700">
-                    <li class="flex justify-between items-center border-b border-blue-200 pb-2">
+                    <li class="flex justify-between items-center border-b border-orange-200 pb-2">
                         <span data-i18n="lblSum">Summe aller Quersummen:</span>
                         <span class="font-bold text-lg" id="stepSum">0</span>
                     </li>
-                    <li class="flex justify-between items-center border-b border-blue-200 pb-2">
+                    <li class="flex justify-between items-center border-b border-orange-200 pb-2">
                         <span data-i18n="lblNext10">Nächsthöheres Vielfaches von 10:</span>
                         <span class="font-bold text-lg" id="stepNext10">0</span>
                     </li>
@@ -250,7 +250,7 @@
     <div id="iosPrompt" class="ios-prompt border border-gray-200">
         <p class="text-sm text-gray-800 font-semibold mb-2" data-i18n="iosAddTitle">Zum Home-Bildschirm hinzufügen</p>
         <ol class="text-xs text-gray-600 mb-3 space-y-1.5 text-left list-decimal pl-5">
-            <li><span data-i18n="iosStep1">In Safari auf „Teilen“ tippen</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 inline-block align-text-bottom text-blue-500" aria-hidden="true"><path d="M8 10H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/></svg> <span class="text-gray-400" data-i18n="iosStep1Hint">(neuere iOS-Versionen: zuerst auf •••)</span></li>
+            <li><span data-i18n="iosStep1">In Safari auf „Teilen“ tippen</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 inline-block align-text-bottom text-rail-blue" aria-hidden="true"><path d="M8 10H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/></svg> <span class="text-gray-400" data-i18n="iosStep1Hint">(neuere iOS-Versionen: zuerst auf •••)</span></li>
             <li data-i18n="iosStep2">„Zum Home-Bildschirm“ wählen</li>
         </ol>
         <button onclick="document.getElementById('iosPrompt').style.display='none'" class="text-rail-blue text-xs font-bold uppercase w-full py-2 bg-gray-100 rounded" data-i18n="iosClose">Schließen</button>
@@ -278,7 +278,7 @@
             <p class="text-xs text-gray-500 mb-6" data-i18n="modalAppDesc">
                 Diese Seite ist als Progressive Web App (PWA) konzipiert. Über die Browser-Optionen kann sie als eigenständige App auf dem Gerät installiert werden. Sie funktioniert dann auch offline.
             </p>
-            <button onclick="document.getElementById('infoModal').classList.add('hidden')" class="w-full bg-rail-blue text-white rounded-xl py-3 font-semibold hover:bg-blue-900 transition-colors" data-i18n="btnUnderstood">Verstanden</button>
+            <button onclick="document.getElementById('infoModal').classList.add('hidden')" class="w-full bg-rail-blue text-white rounded-xl py-3 font-semibold hover:bg-orange-900 transition-colors" data-i18n="btnUnderstood">Verstanden</button>
         </div>
     </div>
 
@@ -398,7 +398,7 @@
                 htmlProduct += createCell(product, product >= 10 ? 'text-orange-500 font-semibold bg-orange-50' : '');
                 
                 let cSumDisplay = product >= 10 ? `<span class="text-[0.65rem] sm:text-xs leading-none text-gray-400 block">${Math.floor(product/10)}+${product%10}</span><span class="block">${cSum}</span>` : cSum;
-                htmlCrossSum += createCell(cSumDisplay, 'bg-blue-50 border border-blue-100');
+                htmlCrossSum += createCell(cSumDisplay, 'bg-orange-50 border border-orange-100');
             }
 
             document.getElementById('gridNumber').innerHTML = htmlNumber;
