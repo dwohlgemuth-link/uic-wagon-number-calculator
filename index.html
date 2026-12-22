@@ -101,6 +101,12 @@
             from { opacity: 0; transform: translateY(10px); }
             to { opacity: 1; transform: translateY(0); }
         }
+        /* Fester Kopfbalken: Die Seite selbst scrollt und zoomt nicht, nur der Inhalt darunter scrollt */
+        html, body { height: 100%; overflow: hidden; overscroll-behavior: none; }
+        body { display: flex; flex-direction: column; height: 100dvh; margin: 0; }
+        * { touch-action: pan-x pan-y; }
+        .app-header { flex: none; }
+        .app-scroll { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
     </style>
     
     <link rel="manifest" href="manifest.webmanifest">
@@ -114,20 +120,20 @@
     </script>
 </head>
 
-<body class="text-gray-800 antialiased min-h-screen flex flex-col">
+<body class="text-gray-800 antialiased">
 
     <!-- Header -->
-    <header class="bg-rail-blue text-white shadow-md w-full sticky top-0 z-10">
-        <div class="max-w-4xl mx-auto px-4 py-4 sm:py-5 flex items-center justify-between">
-            <h1 class="text-xl sm:text-2xl font-bold flex items-center gap-2">
-                <img src="icons/icon.svg" alt="" class="h-8 w-8 sm:h-10 sm:w-10">
-                <span data-i18n="headerTitle">UIC-Prüfziffer</span>
+    <header class="app-header bg-rail-blue text-white shadow-md w-full z-10">
+        <div class="max-w-5xl mx-auto px-4 py-4 sm:py-5 flex items-center justify-between gap-3">
+            <h1 class="min-w-0 text-lg sm:text-2xl font-bold flex items-center gap-2">
+                <img src="icons/icon.svg" alt="" class="h-8 w-8 sm:h-10 sm:w-10 flex-none">
+                <span class="truncate" data-i18n="headerTitle">UIC-Prüfziffer</span>
             </h1>
-            <div class="flex items-center gap-3">
+            <div class="flex flex-none items-center gap-3">
                 <button id="langBtn" onclick="toggleLanguage()" class="bg-white/10 hover:bg-white/20 rounded px-3 py-1.5 text-sm font-bold transition-colors">
                     EN
                 </button>
-                <button onclick="document.getElementById('infoModal').classList.remove('hidden')" class="bg-white/20 hover:bg-white/30 rounded-full p-2 transition-colors">
+                <button aria-label="Info" onclick="document.getElementById('infoModal').classList.remove('hidden')" class="bg-white/20 hover:bg-white/30 rounded-full p-2 transition-colors">
                     <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
@@ -137,7 +143,8 @@
     </header>
 
     <!-- Main Content -->
-    <main class="flex-grow max-w-4xl w-full mx-auto p-4 sm:p-6 lg:p-8">
+    <div class="app-scroll">
+    <main class="max-w-4xl w-full mx-auto p-4 sm:p-6 lg:p-8">
         
         <div class="bg-white rounded-2xl shadow-lg p-5 sm:p-8 mb-6">
             <label for="uicInput" class="block text-sm font-semibold text-gray-700 mb-2" data-i18n="inputLabel">11-stellige Wagennummer eingeben:</label>
@@ -237,11 +244,15 @@
         </div>
 
     </main>
+    </div>
 
     <!-- PWA Install Prompt for iOS -->
     <div id="iosPrompt" class="ios-prompt border border-gray-200">
-        <p class="text-sm text-gray-800 font-medium mb-2" data-i18n="iosAddTitle">Zum Home-Bildschirm hinzufügen:</p>
-        <p class="text-xs text-gray-600 mb-3"><span data-i18n="iosAddDesc1">Tippe auf</span> <svg viewBox="0 0 20 20" fill="currentColor" class="w-5 h-5 inline-block text-blue-500"><path fill-rule="evenodd" d="M10 3a1 1 0 01.707.293l3 3a1 1 0 01-1.414 1.414L11 6.414V13a1 1 0 11-2 0V6.414L7.707 7.707a1 1 0 01-1.414-1.414l3-3A1 1 0 0110 3zm-3.707 9.293a1 1 0 011.414 0L10 14.586l2.293-2.293a1 1 0 011.414 1.414l-3 3a1 1 0 01-1.414 0l-3-3a1 1 0 010-1.414z" clip-rule="evenodd" /></svg> <span data-i18n="iosAddDesc2">und dann auf "Zum Home-Bildschirm".</span></p>
+        <p class="text-sm text-gray-800 font-semibold mb-2" data-i18n="iosAddTitle">Zum Home-Bildschirm hinzufügen</p>
+        <ol class="text-xs text-gray-600 mb-3 space-y-1.5 text-left list-decimal pl-5">
+            <li><span data-i18n="iosStep1">In Safari auf „Teilen“ tippen</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-5 h-5 inline-block align-text-bottom text-blue-500" aria-hidden="true"><path d="M8 10H7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-1"/><path d="M12 15V3"/><path d="m8 7 4-4 4 4"/></svg> <span class="text-gray-400" data-i18n="iosStep1Hint">(neuere iOS-Versionen: zuerst auf •••)</span></li>
+            <li data-i18n="iosStep2">„Zum Home-Bildschirm“ wählen</li>
+        </ol>
         <button onclick="document.getElementById('iosPrompt').style.display='none'" class="text-rail-blue text-xs font-bold uppercase w-full py-2 bg-gray-100 rounded" data-i18n="iosClose">Schließen</button>
     </div>
 
@@ -285,8 +296,8 @@
                 modalAbout: "Über diese App", modalDesc: "Diese Web-App berechnet die 12. Stelle (Selbstkontrollziffer) einer UIC-Wagennummer nach dem Luhn-Algorithmus.",
                 modalLi1: "Stellen 1-11 abwechselnd mit 2 und 1 multiplizieren.", modalLi2: "Bei zweistelligen Produkten Quersumme bilden.",
                 modalLi3: "Alles addieren.", modalLi4: "Differenz zum nächsten 10er-Vielfachen ist die Prüfziffer.",
-                modalAppTitle: "Als App installieren:", modalAppDesc: "Diese Seite ist als Progressive Web App (PWA) konzipiert. Über die Browser-Optionen (\"Zum Startbildschirm hinzufügen\") kann sie als eigenständige App installiert werden. Sie funktioniert auch offline.",
-                btnUnderstood: "Verstanden", iosAddTitle: "Zum Home-Bildschirm hinzufügen:", iosAddDesc1: "Tippe auf", iosAddDesc2: "und dann auf \"Zum Home-Bildschirm\".", iosClose: "Schließen"
+                modalAppTitle: "Als App installieren:", modalAppDesc: "iPhone und iPad: in Safari „Teilen“, dann „Zum Home-Bildschirm“. Android: im Browsermenü „Zum Startbildschirm hinzufügen“. Die App funktioniert auch offline.",
+                btnUnderstood: "Verstanden", iosAddTitle: "Zum Home-Bildschirm hinzufügen", iosStep1: "In Safari auf „Teilen“ tippen", iosStep1Hint: "(neuere iOS-Versionen: zuerst auf •••)", iosStep2: "„Zum Home-Bildschirm“ wählen", iosClose: "Schließen"
             },
             en: {
                 title: "UIC Check Digit", headerTitle: "UIC Check Digit",
@@ -299,8 +310,8 @@
                 modalAbout: "About this app", modalDesc: "This web app calculates the 12th digit (check digit) of a UIC wagon number using the Luhn algorithm.",
                 modalLi1: "Multiply digits 1-11 alternately by 2 and 1.", modalLi2: "Calculate the sum of digits for two-digit products.",
                 modalLi3: "Add everything together.", modalLi4: "The difference to the next multiple of 10 is the check digit.",
-                modalAppTitle: "Install as App:", modalAppDesc: "This page is built as a Progressive Web App (PWA). You can install it as a standalone app via your browser's \"Add to Home Screen\" option. It also works offline.",
-                btnUnderstood: "Understood", iosAddTitle: "Add to Home Screen:", iosAddDesc1: "Tap", iosAddDesc2: "and then \"Add to Home Screen\".", iosClose: "Close"
+                modalAppTitle: "Install as App:", modalAppDesc: "iPhone and iPad: in Safari, “Share”, then “Add to Home Screen”. Android: “Add to Home screen” in the browser menu. The app also works offline.",
+                btnUnderstood: "Understood", iosAddTitle: "Add to Home Screen", iosStep1: "In Safari, tap “Share”", iosStep1Hint: "(newer iOS versions: tap ••• first)", iosStep2: "Choose “Add to Home Screen”", iosClose: "Close"
             }
         };
 
@@ -429,11 +440,16 @@
             }
         }
 
+        // iOS beachtet "user-scalable=no" nicht: Zoomgesten abfangen, damit der Kopfbalken stehen bleibt
+        for (const type of ['gesturestart', 'gesturechange']) {
+            document.addEventListener(type, (event) => event.preventDefault(), { passive: false });
+        }
+
         // Install hint for iOS
-        if (/iphone|ipad|ipod/.test(navigator.userAgent.toLowerCase()) && !window.navigator.standalone) {
+        if ((/iphone|ipad|ipod/i.test(navigator.userAgent) || (/macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints > 1)) && !window.navigator.standalone) {
             setTimeout(() => {
                 document.getElementById('iosPrompt').style.display = 'block';
-                setTimeout(() => document.getElementById('iosPrompt').style.display = 'none', 10000);
+                setTimeout(() => document.getElementById('iosPrompt').style.display = 'none', 15000);
             }, 2000);
         }
 
