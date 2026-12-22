@@ -1,6 +1,6 @@
 {
-  "name": "UIC Wagennummer Rechner",
-  "short_name": "UIC Rechner",
+  "name": "UIC-Prüfziffer",
+  "short_name": "UIC-Prüfziffer",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -23,5 +23,7 @@
       "type": "image/png",
       "purpose": "maskable"
     }
-  ]
+  ],
+  "id": "./",
+  "lang": "de"
 }
